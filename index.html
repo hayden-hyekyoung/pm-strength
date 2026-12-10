@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="PM 성향과 업무 경험을 체크해 나의 PM 강점 유형을 찾고, 맞춤 추천 도서를 받아 보세요. 멘토 헤이든의 무료 PM 강점 진단.">
 <meta property="og:title" content="PM 강점 진단 워크북 | 멘토 헤이든">
-<meta property="og:description" content="나는 어떤 PM일까? 성향 체크 → 역량 체크 → 맞춤 추천 도서까지 무료로 진단해 보세요.">
+<meta property="og:description" content="나는 어떤 PM일까? 성향 체크 → 경험 체크 → 맞춤 추천 도서까지 무료로 진단해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hayden-hyekyoung.github.io/pm-strength/">
 <meta property="og:image" content="https://hayden-hyekyoung.github.io/pm-strength/og.png">
@@ -129,8 +129,8 @@ details.group .item{border-color:var(--line);background:var(--bg)}
 .result .big{font-size:26px;font-weight:700}
 .result .big.empty{font-size:16px;font-weight:500;color:var(--muted)}
 .rows{display:flex;flex-direction:column;gap:10px}
-.row{display:grid;grid-template-columns:5.6em 1fr auto;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
-.row .name{font-weight:500}
+.row{display:grid;grid-template-columns:8em 1fr auto;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.row .name{font-weight:500;white-space:nowrap}
 .row .track{height:10px;border-radius:5px}
 .row .fill{background:var(--muted);opacity:.45}
 .row.top .fill{background:var(--accent-fill);opacity:1}
@@ -147,6 +147,20 @@ details.group .item{border-color:var(--line);background:var(--bg)}
 .compare .pair small{display:block;font-size:12px;color:rgba(255,255,255,.65)}
 .compare .pair strong{font-size:17px;color:var(--accent-fill)}
 .compare p{color:rgba(255,255,255,.85)}
+.quad-h{font-size:15px;font-weight:800;color:#fff;margin:6px 0 8px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quad>div{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px;opacity:.5;min-width:0}
+.quad>div.on{opacity:1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32)}
+.quad b{display:block;color:#fff;font-size:15px;font-weight:800}
+.quad .ax{display:block;font-size:11px;color:var(--sky);margin:2px 0 6px}
+.quad p{font-size:13px!important;line-height:1.5;margin:0 0 8px}
+.quad em{font-style:normal;font-size:12px;font-weight:700;color:#0D1117;background:#fff;border-radius:99px;padding:3px 9px;display:inline-block;margin:0 4px 4px 0}
+.quad em.none{background:none;color:rgba(255,255,255,.5);padding:0;font-weight:500}
+.hyb{background:#fff;border-radius:14px;padding:16px;margin-top:4px}
+.hyb h4{font-size:16px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.compare .hyb p{color:var(--text);font-size:14px;line-height:1.65;margin:0 0 12px}
+.hyb a{display:block;text-align:center;background:#2350E6;color:#fff;font-weight:700;font-size:15px;border-radius:99px;padding:12px;text-decoration:none}
+.compare .qnote{color:rgba(255,255,255,.55)!important;font-size:12px;margin-top:8px}
 
 /* 도서 */
 .books{display:flex;flex-direction:column;gap:10px}
@@ -197,8 +211,15 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.025em}
 .hero-sub{color:#fff!important;font-size:19px!important;font-weight:700;line-height:1.5}
 .hero-sub em{font-style:normal}.hero-sub .g{color:var(--green-lite)}.hero-sub .b{color:#7B96FF}
 .hero p{color:rgba(255,255,255,.72);font-size:15px;max-width:34em}
-.types{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.types li{font-size:13px;font-weight:600;color:#fff;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04)}
+.roles{list-style:none;margin:8px auto 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:640px;text-align:left}
+.roles li{padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:4px}
+.roles small{font-family:var(--f-label);font-size:11px;letter-spacing:.08em;color:#7B96FF;font-weight:600}
+.roles b{font-size:17px;font-weight:800;color:#fff}
+.roles p{margin:0;font-size:14px!important;color:#fff!important;font-weight:600;line-height:1.45}
+.roles li.wide{grid-column:1/-1}
+.roles span{font-size:12.5px;color:rgba(255,255,255,.62);line-height:1.5}
+.hero .src{font-size:12px!important;color:rgba(255,255,255,.5)!important;margin-top:10px}
+@media (max-width:520px){.roles{grid-template-columns:1fr}}
 .sec-no{font-family:var(--f-label);font-weight:400;font-size:17px;letter-spacing:.12em;color:var(--accent)}
 section h2{font-size:26px;font-weight:800}
 .lead{color:var(--muted)}
@@ -256,11 +277,12 @@ details.group .item{background:var(--soft);border-color:transparent}
 .rep .none{color:var(--muted);font-size:14px}
 .rep details summary{cursor:pointer;font-size:14px;font-weight:600}
 .rep details ul{margin-top:8px}
-.tdesc{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.tdesc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
 .tdesc:empty{display:none}
-.tdesc p{font-size:17px;font-weight:700;line-height:1.75;color:var(--ink);letter-spacing:-.01em}
-.tdesc p b{font-weight:800}
-.tdesc mark{color:inherit;background:linear-gradient(transparent 58%,#FFE58A 58%,#FFE58A 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.tdesc h4{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 2px}
+.tdesc .td{background:var(--soft);border-radius:12px;padding:12px 14px}
+.tdesc .td b{display:block;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.tdesc .td p{margin:0;font-size:14px;line-height:1.65;color:var(--text)}
 .intro{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
 /* 멘토링 안내 박스: 다른 카드와 구분되는 웜 옐로 */
 /* 멘토링 카드: 블랙 그라데이션 + 흰 버튼 영역(로열 블루 글자) */
@@ -289,14 +311,21 @@ details.group .item{background:var(--soft);border-color:transparent}
     <h1>나는 어떤 강점이 있는<br>PM일까?</h1>
     <p class="hero-sub">이직의 답은 <em class="b">강점 파악</em>이 시작이고<br>강점은 <em class="b">PM 경쟁력</em>의 핵심입니다.</p>
     <p>성향과 지금까지의 업무 유형을 체크하면서 나에게 맞는 PM 유형<br>내가 지금까지 해 온 PM 업무의 유형을 파악해 보세요</p>
-    <ul class="types" aria-label="PM 유형 5가지"><li>전략 PM</li><li>사업 PM</li><li>그로스 PM</li><li>프로젝트 PM</li><li>마케팅 PM</li></ul>
+    <ul class="roles" aria-label="PM 유형 5가지">
+      <li><small>Feature Work</small><b>코어 PM</b><p>고객 문제를 해결하는 핵심 기능 개발</p><span>사용자 중심 디자인, 가설 검증, UX 설계, 데이터 분석</span></li>
+      <li><small>Growth Work</small><b>그로스 PM</b><p>제품의 사용자 유입과 전환율 최적화</p><span>A/B 테스트, 마케팅 연계, 가격 전략, 퍼널 분석</span></li>
+      <li><small>Scaling Work</small><b>플랫폼 PM</b><p>내부 시스템과 인프라를 확장해 제품 성장 지원</p><span>기술적 이해, 데이터 인프라 구축, 내부 프로세스 자동화</span></li>
+      <li><small>PMF Expansion Work</small><b>이노베이션 PM</b><p>시장 기회를 탐색하고 제품의 PMF 확장</p><span>0→1 사고방식, 시장 조사, 신사업 개발</span></li>
+      <li class="wide"><small>Strategy Work</small><b>전략 PM</b><p>시장과 경쟁 환경을 읽고 제품의 방향과 우선순위 결정</p><span>비전·로드맵 수립, 시장 분석, 이해관계자 정렬, KPI 체계 설계</span></li>
+    </ul>
+    <p class="src">출처 : The Growing Specialization of Product Management - Reforge</p>
   </div>
 </header>
 
 <nav class="gnb" aria-label="진단 단계">
   <div class="wrap">
     <a href="#self" data-tab="self"><b>STEP 1</b>성향<small id="p1">0/30</small></a>
-    <a href="#skill" data-tab="skill"><b>STEP 2</b>역량<small id="p2">0/47</small></a>
+    <a href="#skill" data-tab="skill"><b>STEP 2</b>경험<small id="p2">0/47</small></a>
     <a href="#result" data-tab="result"><b>STEP 3</b>강점<small id="p3">-</small></a>
     <a href="#books" data-tab="books"><b>STEP 4</b>추천 도서<small id="p4">-</small></a>
   </div>
@@ -308,10 +337,10 @@ details.group .item{background:var(--soft);border-color:transparent}
     <div class="sec-no">STEP 1</div>
     <h2>PM 성향 셀프 체크</h2>
     <ul class="lead intro">
-      <li>선호하는 PM의 업무를 확인해서, 기질적인 PM 성향을 확인합니다.</li>
-      <li>나와 최대한 비슷한 문장을 모두 골라 주세요.</li>
+      <li>어떤 일에 끌리고 에너지를 얻는지로 나의 PM 성향을 확인합니다.</li>
+      <li>해 본 적 없는 일이어도 괜찮아요. 마음이 끌리는 문장을 모두 골라 주세요.</li>
     </ul>
-    <p class="tip"><b>많이 고를수록 결과가 정확해져요.</b> 1~2개만 골라도 유형은 나오지만, 조금이라도 나와 비슷하다면 빠짐없이 체크해 주세요.</p>
+    <p class="tip"><b>많이 고를수록 결과가 정확해져요.</b> 최소 3개부터 결과가 나오지만, 조금이라도 나와 비슷하다면 빠짐없이 체크해 주세요.</p>
     <div class="list" id="qList"></div>
     <div class="next">
       <p id="sub1">최소 3개 이상 선택해야 결과를 볼 수 있어요. (현재 0개)</p>
@@ -325,15 +354,16 @@ details.group .item{background:var(--soft);border-color:transparent}
     <div class="sec-no">STEP 1 결과</div>
     <h2>나의 PM 성향 결과</h2>
     <div class="result" aria-live="polite">
-      <div><div class="label">나의 PM 성향</div><div class="big empty" id="selfType">문장을 고르면 결과가 나와요</div><div class="tdesc" id="selfDesc"></div></div>
+      <div><div class="label">나의 PM 성향</div><div class="big empty" id="selfType">문장을 고르면 결과가 나와요</div></div>
       <p class="small" id="selfNote"></p>
       <div class="rows" id="selfRows"></div>
       <div class="legend">강도 기준: 유형별 4개 이상 뚜렷 · 2~3개 보통 · 0~1개 약함 (참고용)</div>
+      <div class="tdesc" id="selfDesc"></div>
     </div>
     <a class="back" href="#self">← 성향 체크 다시 하기</a>
     <div class="next">
       <p id="next1">STEP 1 성향 체크를 먼저 해 주세요.</p>
-      <a class="btn big" href="#skill">STEP 2 역량 테스트 하러 가기 →</a>
+      <a class="btn big" href="#skill">STEP 2 경험 테스트 하러 가기 →</a>
     </div>
   </div>
 </section>
@@ -343,7 +373,7 @@ details.group .item{background:var(--soft);border-color:transparent}
     <div class="sec-no">STEP 2</div>
     <h2>나의 경험은 어떤 PM으로 지원·성장하기 좋을까?</h2>
     <ul class="lead intro">
-      <li>좋아하는 일을 제외한 실제로 내가 경험한 업무를 체크해 주세요.</li>
+      <li>좋아하지 않는 일이어도 괜찮아요. 실제로 해 본 업무를 체크해 주세요.</li>
       <li>유형별로 펼쳐서 체크할 수 있어요.</li>
     </ul>
     <p class="tip"><b>5개 유형을 모두 펼쳐서 체크할수록 결과가 자세해져요.</b> 일부만 해 본 일이라도 직접 해 봤다면 체크해 주세요.</p>
@@ -358,15 +388,15 @@ details.group .item{background:var(--soft);border-color:transparent}
 <section class="block" data-view="skill-result" hidden>
   <div class="wrap">
     <div class="sec-no">STEP 2 결과</div>
-    <h2>나의 PM 역량 결과</h2>
+    <h2>나의 PM 경험 결과</h2>
     <div class="result" aria-live="polite">
-      <div><div class="label">역량상 강점 유형</div><div class="big empty" id="skillType">경험한 일을 체크하면 결과가 나와요</div></div>
+      <div><div class="label">경험상 강점 유형</div><div class="big empty" id="skillType">경험한 일을 체크하면 결과가 나와요</div></div>
       <div class="rows" id="skillRows"></div>
       <div class="legend">단계 기준: 달성률 70% 이상 지원 가능 · 40% 초과 성장 중 · 그 외 경험 쌓기</div>
     </div>
-    <a class="back" href="#skill">← 역량 체크 다시 하기</a>
+    <a class="back" href="#skill">← 경험 체크 다시 하기</a>
     <div class="next">
-      <p id="next2">STEP 2 역량 체크를 먼저 해 주세요.</p>
+      <p id="next2">STEP 2 경험 체크를 먼저 해 주세요.</p>
       <a class="btn big" href="#result">결과 보기 →</a>
     </div>
   </div>
@@ -376,7 +406,7 @@ details.group .item{background:var(--soft);border-color:transparent}
   <div class="wrap">
     <div class="sec-no">STEP 3</div>
     <h2>나의 PM 강점 최종 확인</h2>
-    <p class="lead" id="finalLead">성향 체크와 역량 체크 결과로 내 강점을 분석했어요.</p>
+    <p class="lead" id="finalLead">성향 체크와 경험 체크 결과로 내 강점을 분석했어요.</p>
     <div class="compare" aria-live="polite">
       <div class="eyebrow">MY PM FIT · 성향과 경험 비교</div>
       <div class="pair">
@@ -384,9 +414,11 @@ details.group .item{background:var(--soft);border-color:transparent}
         <div><small>경험</small><strong id="cmpSkill">-</strong></div>
       </div>
       <p id="cmpMsg">STEP 1과 STEP 2를 체크하면 내 성향과 경험이 같은 방향인지 알려 드려요.</p>
+      <div id="quadBox"></div>
+      <div id="hybridBox"></div>
     </div>
     <div id="typeReport"></div>
-    <a class="back" href="#skill-result">← STEP 2 역량 결과로 돌아가기</a>
+    <a class="back" href="#skill-result">← STEP 2 경험 결과로 돌아가기</a>
     <div class="next">
       <p>마지막으로 내 성향에 맞는 책을 추천해 드릴게요.</p>
       <a class="btn big" href="#books">추천 도서 보기 →</a>
@@ -422,87 +454,87 @@ details.group .item{background:var(--soft);border-color:transparent}
 
 <script>
 const TYPES=[
-  {k:'전략 PM',s:'전략',d:'방향을 정한다'},
-  {k:'사업 PM',s:'사업',d:'매출로 판단한다'},
-  {k:'그로스 PM',s:'그로스',d:'실험으로 키운다'},
-  {k:'프로젝트 PM',s:'프로젝트',d:'끝까지 출시한다'},
-  {k:'마케팅 PM',s:'마케팅',d:'고객에게 가치를 전한다'}
+  {k:'코어 PM',s:'코어',d:'고객 문제를 해결하는 핵심 기능을 만든다'},
+  {k:'그로스 PM',s:'그로스',d:'사용자 유입과 전환을 끌어올린다'},
+  {k:'플랫폼 PM',s:'플랫폼',d:'내부 시스템과 인프라로 성장을 받친다'},
+  {k:'이노베이션 PM',s:'이노베이션',d:'새 시장에서 수익을 만든다'},
+  {k:'전략 PM',s:'전략',d:'방향을 정한다'}
 ];
 // 셀프 체크 30문장 [유형 인덱스, 문장]
 const Q=[
-[0,'새 기능 이야기가 나오면 "이게 정말 우리 사업과 고객에게 필요한가?"부터 묻는다.'],
-[0,'제품이 왜 필요한지, 어떤 고객 가치를 주는지 한 문장으로 정리하는 게 좋다.'],
-[0,'데이터와 경쟁사 벤치마킹에서 핵심 페인포인트를 찾아내는 게 재미있다.'],
-[0,'1~3년 장기 로드맵과 우선순위를 그려 보는 게 즐겁다.'],
-[0,'여러 부서가 같은 방향을 보도록 설득하고 맞추는 역할이 잘 맞는다.'],
-[0,'배경·목적 → 분석 → 문제 도출 → 전략·목표 순서로 생각을 정리하는 편이다.'],
-[1,'제품을 보면 "이걸로 어떻게 돈을 벌지?"가 먼저 궁금하다.'],
-[1,'유료 상품 구성, 가격, 매출 구조를 설계하는 일에 끌린다.'],
-[1,'LTV·CAC 같은 숫자로 남는 장사인지 따져 보는 게 재미있다.'],
-[1,'시즌 이벤트나 프로모션으로 매출을 끌어올리는 기획이 즐겁다.'],
-[1,'출시와 업데이트 일정을 여러 부서와 맞추는 게 크게 부담스럽지 않다.'],
-[1,'매출 같은 사업 성과 숫자로 평가받고 싶다.'],
-[2,'가입·구매까지 어느 단계에서 사람들이 빠지는지 파고들고 싶다.'],
-[2,'"푸시를 보내면 재방문이 늘까?" 같은 가설이 자주 떠오른다.'],
-[2,'의견이 갈리면 A/B 테스트로 숫자를 보고 정하자고 말하고 싶다.'],
-[2,'유입·활성화·잔존·수익 지표를 매일 봐도 지루하지 않다.'],
-[2,'작은 실험을 빠르게 여러 번 돌리는 방식이 좋다.'],
-[2,'개발·데이터·디자인·마케팅과 함께 실험을 빠르게 밀어붙이는 게 즐겁다.'],
-[3,'일을 받으면 범위, 마일스톤, 예산, 필요 인력부터 정리한다.'],
-[3,'마감과 예산 안에 끝내는 것이 가장 중요하다고 느낀다.'],
-[3,'진행 상황을 꾸준히 확인하고 공유하는 게 편하다.'],
-[3,'여러 파트 사이에서 막힌 곳을 찾아 풀어 주는 역할을 자주 맡는다.'],
-[3,'"이게 잘못되면?"을 미리 예측해 대비책을 만들어 둔다.'],
-[3,'계획대로 끝냈을 때 가장 뿌듯하다.'],
-[4,'기능 목록보다 "고객의 어떤 문제를 해결하나"로 설명하는 게 편하다.'],
-[4,'우리 제품만의 가치를 한 문장 카피로 만드는 일이 재미있다.'],
-[4,'출시할 때 누구에게, 언제, 어떤 메시지로 알릴지 계획하는 게 즐겁다.'],
-[4,'고객 인터뷰나 VOC를 읽고 타깃 고객을 정의하는 게 좋다.'],
-[4,'영업팀이 바로 쓸 소개 자료나 경쟁사 비교 자료를 만드는 데 자신 있다.'],
-[4,'가상의 고객(페르소나)을 세우고 그 사람의 이야기로 제품을 풀어내는 걸 좋아한다.']
+[0,'사람들이 불편해하는 모습을 보면 "왜 그럴까?"가 계속 머릿속에 남는다.'],
+[0,'회의실의 의견보다 실제 고객의 한마디가 더 믿음이 간다.'],
+[0,'쓰기 불편한 화면을 보면 내가 고치고 싶어 손이 근질거린다.'],
+[0,'확신이 들기 전에는 크게 만들기보다 작게 확인해 보고 싶다.'],
+[0,'내가 만든 기능을 고객이 잘 쓰고 있다는 걸 볼 때 가장 뿌듯하다.'],
+[0,'하나를 만들더라도 디테일까지 제대로 다듬어야 직성이 풀린다.'],
+[1,'감보다 숫자로 확인될 때 마음이 편하다.'],
+[1,'숫자가 조금이라도 오르면 그날 하루가 즐겁다.'],
+[1,'한 번에 크게 바꾸기보다 작게 여러 번 시도하는 게 내 스타일이다.'],
+[1,'"왜 여기서 사람들이 떠날까?" 같은 수수께끼를 푸는 게 재미있다.'],
+[1,'실패한 시도라도 배울 게 있었다면 괜찮다고 생각한다.'],
+[1,'결과가 빠르게 나오는 일에서 에너지를 얻는다.'],
+[2,'눈에 보이는 결과보다 그 밑의 구조가 어떻게 돌아가는지가 더 궁금하다.'],
+[2,'같은 일을 두 번 하는 걸 보면 더 나은 방법이 없을지 고민하게 된다.'],
+[2,'잘 정리되고 체계가 잡힌 상태를 보면 마음이 편하다.'],
+[2,'무대 위보다 무대 뒤에서 모두가 잘 움직이게 받쳐 주는 역할이 좋다.'],
+[2,'당장 화려하지 않아도 오래 쓰일 튼튼한 기반을 만드는 데 보람을 느낀다.'],
+[2,'기술적인 이야기를 들으면 피곤하기보다 흥미가 생긴다.'],
+[3,'좋은 제품을 보면 "이건 어떻게 돈을 벌까?"가 먼저 궁금하다.'],
+[3,'결국 매출과 수익으로 증명되어야 진짜 성과라고 생각한다.'],
+[3,'남들이 아직 안 가 본 길에 먼저 뛰어드는 게 설렌다.'],
+[3,'정답이 없는 불확실한 상황이 오히려 재미있다.'],
+[3,'잘 돌아가는 걸 다듬기보다 새로운 걸 시작할 때 에너지가 난다.'],
+[3,'작은 아이디어가 사업이 되는 상상을 자주 한다.'],
+[4,'무엇을 하든 "이걸 왜 해야 하지?"가 납득되어야 움직인다.'],
+[4,'당장의 일보다 1~3년 뒤의 큰 그림을 그려 보는 게 즐겁다.'],
+[4,'흩어진 정보를 모아 하나의 결론으로 정리할 때 쾌감을 느낀다.'],
+[4,'여러 사람의 생각이 같은 방향으로 모일 때 가장 보람 있다.'],
+[4,'무엇을 할지만큼 무엇을 하지 않을지 정하는 게 중요하다고 생각한다.'],
+[4,'복잡한 상황도 구조를 세워 논리적으로 풀어 가는 편이다.']
 ];
-// 역량 체크리스트 47개 [유형 인덱스(5=공통), 관련 업무, 역량, 예시]
+// 경험 체크리스트 47개 [유형 인덱스(5=공통), 관련 업무, 경험, 예시]
 const C=[
-[0,'프로덕트 비전 및 로드맵 수립','프로덕트 비전 정의','제품이 왜 필요한지, 어떤 고객 가치를 주는지 1장짜리 비전 문서로 정리해 팀에 공유했다.'],
-[0,'프로덕트 비전 및 로드맵 수립','장기 로드맵·우선순위',"분기·연 단위 로드맵을 만들고 RICE 등 기준으로 우선순위와 '하지 않을 것'까지 정했다."],
-[0,'데이터 및 시장 분석','정량·정성 분석','지표 데이터와 사용자 인터뷰를 함께 보고 핵심 페인포인트를 도출했다.'],
-[0,'데이터 및 시장 분석','경쟁사 벤치마킹','경쟁 서비스 3곳 이상을 비교한 표로 우리가 노릴 기회 영역을 한 문장으로 정리했다.'],
-[0,'이해관계자 조율 및 얼라인먼트','다부서 정렬','비즈니스·개발·디자인·마케팅·법무가 같은 목표를 보도록 목표 문서와 회의로 합의를 끌어냈다.'],
-[0,'이해관계자 조율 및 얼라인먼트','경영진 의사결정','결론부터 쓴 보고서로 경영진의 Go/No-go 결정을 받아냈다.'],
-[0,'전략 프레임워크 적용','전략 수립 프로세스','배경·목적 정의 → 데이터 분석 → 문제 도출 → 전략·목표 수립 → 전파를 한 사이클 직접 주도했다.'],
-[0,'전략 프레임워크 적용','KPI 체계 설계','전략 목표를 North Star Metric과 하위 KPI로 쪼개 측정 체계를 만들었다.'],
-[1,'BM 설계 및 관리','유료 상품 기획','구독, 아이템, 패키지 같은 유료 상품 구성을 기획해 출시했다.'],
-[1,'BM 설계 및 관리','가격 책정','가격을 정하거나 조정하고, 이후 결제 전환율과 매출 변화를 추적했다.'],
-[1,'BM 설계 및 관리','매출 구조 설계',"'매출 = 사용자 수 × 결제율 × 객단가' 구조의 매출 시뮬레이션 시트를 만들었다."],
-[1,'데이터 분석 및 지표 관리','LTV·CAC 분석','LTV와 CAC를 계산하고 그 비율로 마케팅비(UA) 증액 여부를 판단했다.'],
-[1,'데이터 분석 및 지표 관리','이탈 구간 분석·개선 요청','유저 이탈 구간을 찾아 가설과 함께 개발팀에 개선을 요청했다.'],
-[1,'이벤트 및 프로모션 기획','시즌 이벤트·판매 스케줄','시즌별 이벤트와 판매 일정을 기획하고 매출·재방문 효과를 측정했다.'],
-[1,'유관부서 협업 및 조율','론칭(GTM)·업데이트 일정','개발·마케팅·디자인·법무·운영과 출시·업데이트 일정을 맞춰 론칭까지 이끌었다.'],
-[1,'시장 및 경쟁작 리서치','경쟁작·트렌드 분석','경쟁작과 트렌드를 분석해 콘텐츠 방향과 차별화 전략을 제안했다.'],
-[2,'데이터 기반 문제 진단','퍼널 분석','방문 → 가입 → 구매 단계별 전환율을 뽑아 가장 많이 빠지는 구간을 찾았다.'],
-[2,'데이터 기반 문제 진단','직접 데이터 추출',"SQL이나 분석 도구로 '가입 후 7일 내 재방문 비율'을 직접 뽑았다."],
-[2,'가설 수립 및 A/B 테스트','가설 수립',"'푸시 발송 그룹과 미발송 그룹의 리텐션 차이' 같은 측정 가능한 가설을 썼다."],
-[2,'가설 수립 및 A/B 테스트','실험 설계·실행','대조군/실험군, 주요 지표, 표본 수, 기간을 정한 A/B 테스트를 실행했다.'],
-[2,'가설 수립 및 A/B 테스트','결과 판단','통계적 유의성으로 결과를 판단하고, 효과가 없는 결과도 그대로 보고했다.'],
-[2,'부서간 협업 조율','실험 리듬 만들기','개발·데이터·디자인·마케팅과 주 1회 이상 실험을 돌리는 리듬을 만들었다.'],
-[2,'핵심 지표(NSM) 관리','North Star Metric 정의','서비스의 NSM을 정의하고 하위 지표와 연결했다.'],
-[2,'핵심 지표(NSM) 관리','그로스 대시보드','확보·활성화·잔존·수익(AARRR) 대시보드를 만들어 팀이 매일 보게 했다.'],
-[3,'목표 및 계획 수립','범위 정의',"프로젝트 범위와 '이번에 하지 않는 것'을 문서로 합의했다."],
-[3,'목표 및 계획 수립','WBS·마일스톤','작업을 쪼개 마일스톤, 담당자, 기간을 정했다.'],
-[3,'목표 및 계획 수립','예산·리소스 계획','필요 인력(M/M)과 예산을 산정했다.'],
-[3,'일정 및 진척 관리','일정 관리','간트 차트로 일정과 핵심 경로(Critical Path)를 관리했다.'],
-[3,'일정 및 진척 관리','진척 보고',"'진행률 / 이슈 / 다음 계획 / 도움 요청' 형식의 주간 보고를 꾸준히 공유했다."],
-[3,'이해관계자 및 부서 조율','병목 제거','파트 간 병목을 발견해 담당·일정 조정으로 풀었다.'],
-[3,'리스크 관리','리스크 목록','리스크를 발생 가능성·영향도로 등급화하고 대응책과 담당자를 정했다.'],
-[3,'리스크 관리','변경·위기 대응',"범위 변경이나 지연 때 '일정 연장 vs 기능 축소' 선택지를 제시하고 회고 문서를 남겼다."],
-[4,'포지셔닝 및 메시징','UVP 정의','제품의 고유 가치(UVP)를 한 문장으로 정의하고 팀 합의를 받았다.'],
-[4,'포지셔닝 및 메시징','메시지 정리','핵심 메시지와 근거 포인트를 정리해 랜딩 페이지나 광고 카피에 반영했다.'],
-[4,'시장 진출 전략 (GTM)','출시 플랜','타깃 세그먼트, 채널, 일정, 소프트/하드 런칭 구분이 담긴 GTM 계획을 세웠다.'],
-[4,'시장 진출 전략 (GTM)','가격·프로모션 정책','출시 가격과 프로모션 정책을 제안했다.'],
-[4,'시장 및 경쟁사 분석','고객 인터뷰·VOC','고객 인터뷰나 VOC를 정리해 타깃 고객과 해결할 문제를 정의했다.'],
-[4,'시장 및 경쟁사 분석','경쟁사 대응 가이드',"경쟁사 비교표와 '이렇게 물으면 이렇게 답한다' 대응 자료를 만들었다."],
-[4,'세일즈 및 파트너 지원','세일즈 자료·교육','영업팀용 피치 덱이나 소개 자료를 만들고 제품 교육을 진행했다.'],
-[4,'페르소나 및 스토리텔링','페르소나·고객 스토리',"핵심 사용자 페르소나를 만들고 '고객 문제 해결 스토리'로 콘텐츠를 만들었다."],
+[0,'사용자 중심 디자인','고객 문제 정의','사용자 인터뷰·VOC로 고객이 겪는 핵심 문제를 찾아 기능 기획의 출발점으로 삼았다.'],
+[0,'사용자 중심 디자인','사용성 테스트','프로토타입이나 출시 화면으로 사용성 테스트를 진행해 개선점을 찾았다.'],
+[0,'가설 검증','기능 가설 수립',"'이 기능이 있으면 고객의 OO 문제가 줄어든다'처럼 검증 가능한 가설을 세웠다."],
+[0,'가설 검증','MVP·프로토타입 검증','본 개발 전에 목업이나 MVP로 고객 반응을 먼저 확인했다.'],
+[0,'UX 설계','사용자 흐름 설계','유저 플로우와 와이어프레임을 직접 그려 디자인·개발팀과 합의했다.'],
+[0,'UX 설계','정책·예외 케이스 정의','화면별 정책과 예외 케이스까지 정리한 기획서로 기능을 출시했다.'],
+[0,'데이터 분석','기능 성과 측정','출시한 기능의 사용률·재사용률을 측정해 다음 개선 방향을 정했다.'],
+[0,'데이터 분석','사용 행동 분석','이벤트 로그로 사용자가 기능을 어떻게 쓰는지 분석해 문제 구간을 찾았다.'],
+[1,'퍼널 분석','퍼널 분석','방문 → 가입 → 구매 단계별 전환율을 뽑아 가장 많이 빠지는 구간을 찾았다.'],
+[1,'퍼널 분석','직접 데이터 추출',"SQL이나 분석 도구로 '가입 후 7일 내 재방문 비율'을 직접 뽑았다."],
+[1,'A/B 테스트','가설 수립',"'푸시 발송 그룹과 미발송 그룹의 리텐션 차이' 같은 측정 가능한 가설을 썼다."],
+[1,'A/B 테스트','실험 설계·실행','대조군/실험군, 주요 지표, 표본 수, 기간을 정한 A/B 테스트를 실행했다.'],
+[1,'A/B 테스트','결과 판단','통계적 유의성으로 결과를 판단하고, 효과가 없는 결과도 그대로 보고했다.'],
+[1,'마케팅 연계','유입 채널 최적화','마케팅팀과 채널별 유입·전환 성과를 보고 예산이나 랜딩 페이지를 조정했다.'],
+[1,'가격 전략','가격·요금제 실험','가격이나 요금제 구성을 바꾸고 결제 전환율과 매출 변화를 추적했다.'],
+[1,'핵심 지표 관리','그로스 대시보드','확보·활성화·잔존·수익(AARRR) 대시보드를 만들어 팀이 매일 보게 했다.'],
+[2,'기술적 이해','시스템 구조 이해','API·DB·서버 구조를 이해하고 개발자와 기술 설계 방향을 함께 정했다.'],
+[2,'기술적 이해','공통 플랫폼 기획','여러 서비스가 함께 쓰는 공통 기능(로그인, 결제, 알림 등)을 플랫폼으로 기획했다.'],
+[2,'기술적 이해','기술 부채·성능 개선','기술 부채나 성능 문제를 로드맵에 올리고 비즈니스 영향을 설명해 우선순위를 확보했다.'],
+[2,'데이터 인프라 구축','데이터 수집 설계','이벤트 로그 설계서를 만들어 필요한 데이터가 빠짐없이 쌓이게 했다.'],
+[2,'데이터 인프라 구축','데이터 기반 구축','데이터팀과 함께 데이터 마트나 대시보드 기반을 만들어 여러 팀이 쓰게 했다.'],
+[2,'내부 프로세스 자동화','어드민·백오피스 기획','운영팀이 쓰는 어드민·백오피스를 기획해 업무 시간을 줄였다.'],
+[2,'내부 프로세스 자동화','업무 자동화','반복 수작업을 자동화해 처리 시간이나 오류를 숫자로 줄였다.'],
+[2,'내부 프로세스 자동화','내부 고객 요구 조율','여러 내부 팀의 요구사항을 모아 우선순위를 정하고 플랫폼 로드맵을 만들었다.'],
+[3,'BM 설계 및 관리','유료 상품 기획','구독, 아이템, 패키지 같은 유료 상품 구성을 기획해 출시했다.'],
+[3,'BM 설계 및 관리','매출 구조 설계',"'매출 = 사용자 수 × 결제율 × 객단가' 구조의 매출 시뮬레이션 시트를 만들었다."],
+[3,'BM 설계 및 관리','LTV·CAC 분석','LTV와 CAC를 계산하고 그 비율로 마케팅비(UA) 증액 여부를 판단했다.'],
+[3,'시장 조사','시장 규모 분석','TAM·SAM·SOM으로 시장 규모를 추정해 기회의 크기를 제시했다.'],
+[3,'시장 조사','새 고객 니즈 탐색','새로운 고객층을 인터뷰해 아직 풀리지 않은 니즈를 찾았다.'],
+[3,'0→1 사고방식','MVP 출시','최소 기능으로 새 서비스를 빠르게 출시해 시장 반응을 확인했다.'],
+[3,'0→1 사고방식','PMF 검증','리텐션·추천 의향 같은 지표로 PMF 도달 여부를 판단했다.'],
+[3,'신사업 개발','사업계획 수립','신사업 아이디어를 BM·매출 구조·필요 리소스가 담긴 사업계획서로 만들었다.'],
+[4,'프로덕트 비전 및 로드맵 수립','프로덕트 비전 정의','제품이 왜 필요한지, 어떤 고객 가치를 주는지 1장짜리 비전 문서로 정리해 팀에 공유했다.'],
+[4,'프로덕트 비전 및 로드맵 수립','장기 로드맵·우선순위',"분기·연 단위 로드맵을 만들고 RICE 등 기준으로 우선순위와 '하지 않을 것'까지 정했다."],
+[4,'데이터 및 시장 분석','정량·정성 분석','지표 데이터와 사용자 인터뷰를 함께 보고 핵심 페인포인트를 도출했다.'],
+[4,'데이터 및 시장 분석','경쟁사 벤치마킹','경쟁 서비스 3곳 이상을 비교한 표로 우리가 노릴 기회 영역을 한 문장으로 정리했다.'],
+[4,'이해관계자 조율 및 얼라인먼트','다부서 정렬','비즈니스·개발·디자인·마케팅·법무가 같은 목표를 보도록 목표 문서와 회의로 합의를 끌어냈다.'],
+[4,'이해관계자 조율 및 얼라인먼트','경영진 의사결정','결론부터 쓴 보고서로 경영진의 Go/No-go 결정을 받아냈다.'],
+[4,'전략 프레임워크 적용','전략 수립 프로세스','배경·목적 정의 → 데이터 분석 → 문제 도출 → 전략·목표 수립 → 전파를 한 사이클 직접 주도했다.'],
+[4,'전략 프레임워크 적용','KPI 체계 설계','전략 목표를 North Star Metric과 하위 KPI로 쪼개 측정 체계를 만들었다.'],
 [5,'공통','문제 정의',"'앱이 느리다'는 불만을 '결제 화면 로딩 3초 이상 비율 20%'처럼 측정 가능한 문제로 바꿨다."],
 [5,'공통','문서 작성','배경·목표·요구사항·성공 지표가 담긴 기획서(PRD)로 개발·디자인팀이 추가 질문 없이 착수했다.'],
 [5,'공통','사용자 이해','사용자 인터뷰를 5명 이상 직접 진행하고 공통 패턴을 기획에 반영했다.'],
@@ -511,12 +543,12 @@ const C=[
 [5,'공통','지표 정의',"출시 전에 '무엇이 바뀌면 성공인가'를 숫자로 정해 두었다."],
 [5,'공통','회고와 학습','출시 후 결과를 처음 목표와 비교해 잘된 점·아쉬운 점을 정리했다.']
 ];
-const BOOKS=[{"type": "전략 PM", "title": "전략의 거장으로부터 배우는 좋은 전략 나쁜 전략", "author": "리처드 루멜트", "pub": "센시오", "why": "목표와 전략을 헷갈리지 않는 법. 비전·전략 프레임워크를 처음 세울 때", "kyobo": "https://product.kyobobook.co.kr/detail/S000001980152", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%A2%8B%EC%9D%80%20%EC%A0%84%EB%9E%B5%20%EB%82%98%EC%81%9C%20%EC%A0%84%EB%9E%B5%20%EB%A3%A8%EB%A9%9C%ED%8A%B8", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%A2%8B%EC%9D%80%20%EC%A0%84%EB%9E%B5%20%EB%82%98%EC%81%9C%20%EC%A0%84%EB%9E%B5%20%EB%A3%A8%EB%A9%9C%ED%8A%B8", "cover": "https://image.aladin.co.kr/product/20229/25/cover200/k122635750_1.jpg"}, {"type": "전략 PM", "title": "제로 투 원", "author": "피터 틸", "pub": "한국경제신문", "why": "경쟁하지 않고 새 시장을 만드는 관점. '이게 정말 필요한가'를 묻는 연습", "kyobo": "https://product.kyobobook.co.kr/detail/S000000696161", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%A0%9C%EB%A1%9C%20%ED%88%AC%20%EC%9B%90%20%ED%94%BC%ED%84%B0%20%ED%8B%B8", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%A0%9C%EB%A1%9C%20%ED%88%AC%20%EC%9B%90%20%ED%94%BC%ED%84%B0%20%ED%8B%B8", "cover": "https://image.aladin.co.kr/product/36235/91/cover200/k102038607_1.jpg"}, {"type": "사업 PM", "title": "비즈니스 모델의 탄생", "author": "알렉산더 오스터왈더, 예스 피그누어", "pub": "비즈니스북스", "why": "비즈니스 모델 캔버스로 BM과 매출 구조를 한 장에 정리", "kyobo": "https://product.kyobobook.co.kr/detail/S000001813723", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%20%EB%AA%A8%EB%8D%B8%EC%9D%98%20%ED%83%84%EC%83%9D", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%20%EB%AA%A8%EB%8D%B8%EC%9D%98%20%ED%83%84%EC%83%9D", "cover": "https://image.aladin.co.kr/product/27074/33/cover200/k412731580_1.jpg"}, {"type": "사업 PM", "title": "린 스타트업", "author": "에릭 리스", "pub": "인사이트", "why": "작게 출시해 시장 반응을 검증하는 MVP 방식의 기본서", "kyobo": "https://product.kyobobook.co.kr/detail/S000001032948", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%A6%B0%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%97%90%EB%A6%AD%20%EB%A6%AC%EC%8A%A4", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%A6%B0%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%97%90%EB%A6%AD%20%EB%A6%AC%EC%8A%A4", "cover": "https://image.aladin.co.kr/product/31786/36/cover200/k612833013_1.jpg"}, {"type": "사업 PM", "title": "어떻게 원하는 것을 얻는가", "author": "스튜어트 다이아몬드", "pub": "세계사", "why": "유관부서·파트너와의 협상과 조율에 바로 쓰는 협상법", "kyobo": "https://product.kyobobook.co.kr/detail/S000061350643", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9B%90%ED%95%98%EB%8A%94%20%EA%B2%83%EC%9D%84%20%EC%96%BB%EB%8A%94%EA%B0%80", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9B%90%ED%95%98%EB%8A%94%20%EA%B2%83%EC%9D%84%20%EC%96%BB%EB%8A%94%EA%B0%80", "cover": "https://image.aladin.co.kr/product/29617/81/cover200/s292838562_1.jpg"}, {"type": "그로스 PM", "title": "진화된 마케팅 그로스 해킹", "author": "션 엘리스, 모건 브라운", "pub": "골든어페어", "why": "실험 팀 구성과 가설·실험 반복 과정을 단계별로 설명", "kyobo": "https://product.kyobobook.co.kr/detail/S000001911838", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%A7%84%ED%99%94%EB%90%9C%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%ED%95%B4%ED%82%B9", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%A7%84%ED%99%94%EB%90%9C%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%ED%95%B4%ED%82%B9", "cover": "https://image.aladin.co.kr/product/11958/61/cover200/k522531432_2.jpg"}, {"type": "그로스 PM", "title": "린 분석", "author": "앨리스테어 크롤, 벤저민 요스코비츠", "pub": "한빛미디어", "why": "단계별 핵심 지표(OMTM) 고르기, 허상 지표 구분", "kyobo": "https://product.kyobobook.co.kr/detail/S000001057494", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%A6%B0%20%EB%B6%84%EC%84%9D%20%EC%95%A8%EB%A6%AC%EC%8A%A4%ED%85%8C%EC%96%B4%20%ED%81%AC%EB%A1%A4", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%A6%B0%20%EB%B6%84%EC%84%9D%20%EC%95%A8%EB%A6%AC%EC%8A%A4%ED%85%8C%EC%96%B4%20%ED%81%AC%EB%A1%A4", "cover": "https://image.aladin.co.kr/product/3446/54/cover200/8968480699_1.jpg"}, {"type": "그로스 PM", "title": "훅: 일상을 사로잡는 제품의 비밀", "author": "니르 이얄", "pub": "유엑스리뷰", "why": "사용자가 스스로 돌아오게 만드는 4단계 모델. 리텐션 개선용", "kyobo": "https://product.kyobobook.co.kr/detail/S000061354159", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%ED%9B%85%20%EC%9D%BC%EC%83%81%EC%9D%84%20%EC%82%AC%EB%A1%9C%EC%9E%A1%EB%8A%94%20%EC%A0%9C%ED%92%88%EC%9D%98%20%EB%B9%84%EB%B0%80", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%ED%9B%85%20%EC%9D%BC%EC%83%81%EC%9D%84%20%EC%82%AC%EB%A1%9C%EC%9E%A1%EB%8A%94%20%EC%A0%9C%ED%92%88%EC%9D%98%20%EB%B9%84%EB%B0%80", "cover": "https://image.aladin.co.kr/product/29505/9/cover200/k702837146_1.jpg"}, {"type": "프로젝트 PM", "title": "맨먼스 미신", "author": "프레더릭 브룩스", "pub": "인사이트", "why": "'늦어진 프로젝트에 사람을 더 넣으면 더 늦어진다'는 고전. 일정·인력 계획의 기본", "kyobo": "https://product.kyobobook.co.kr/detail/S000001033010", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%A7%A8%EB%A8%BC%EC%8A%A4%20%EB%AF%B8%EC%8B%A0", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%A7%A8%EB%A8%BC%EC%8A%A4%20%EB%AF%B8%EC%8B%A0", "cover": "https://image.aladin.co.kr/product/5412/44/cover200/8966261329_1.jpg"}, {"type": "프로젝트 PM", "title": "하이 아웃풋 매니지먼트", "author": "앤드루 그로브", "pub": "청림출판", "why": "인텔 CEO의 관리 실무서. 회의, 의사결정, 산출물 관리", "kyobo": "https://product.kyobobook.co.kr/detail/S000000600494", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%ED%95%98%EC%9D%B4%20%EC%95%84%EC%9B%83%ED%92%8B%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%ED%95%98%EC%9D%B4%20%EC%95%84%EC%9B%83%ED%92%8B%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8", "cover": "https://image.aladin.co.kr/product/14925/48/cover200/8935212180_1.jpg"}, {"type": "마케팅 PM", "title": "포지셔닝 (40주년 기념 스페셜 에디션)", "author": "알 리스, 잭 트라우트", "pub": "을유문화사", "why": "고객 머릿속에 제품 자리를 잡는 법. 포지셔닝·메시징의 고전", "kyobo": "https://product.kyobobook.co.kr/detail/S000000576570", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%ED%8F%AC%EC%A7%80%EC%85%94%EB%8B%9D%20%EC%9E%AD%20%ED%8A%B8%EB%9D%BC%EC%9A%B0%ED%8A%B8", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%ED%8F%AC%EC%A7%80%EC%85%94%EB%8B%9D%20%EC%9E%AD%20%ED%8A%B8%EB%9D%BC%EC%9A%B0%ED%8A%B8", "cover": "https://image.aladin.co.kr/product/26785/89/cover200/8932474400_1.jpg"}, {"type": "마케팅 PM", "title": "마케팅 불변의 법칙", "author": "알 리스, 잭 트라우트", "pub": "비즈니스맵", "why": "포지셔닝, 차별화, 시장 진입 전략을 22가지 법칙으로 정리", "kyobo": "https://product.kyobobook.co.kr/detail/S000214554655", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%A7%88%EC%BC%80%ED%8C%85%20%EB%B6%88%EB%B3%80%EC%9D%98%20%EB%B2%95%EC%B9%99", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%A7%88%EC%BC%80%ED%8C%85%20%EB%B6%88%EB%B3%80%EC%9D%98%20%EB%B2%95%EC%B9%99", "cover": "https://image.aladin.co.kr/product/34997/20/cover200/8986022915_1.jpg"}, {"type": "공통", "title": "인스파이어드 (개정판)", "author": "마티 케이건", "pub": "제이펍", "why": "PM 필독서. 좋은 제품팀이 일하는 기준을 잡아 줌", "kyobo": "https://product.kyobobook.co.kr/detail/S000001916921", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%EB%93%9C%20%EB%A7%88%ED%8B%B0%20%EC%BC%80%EC%9D%B4%EA%B1%B4", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%EB%93%9C%20%EB%A7%88%ED%8B%B0%20%EC%BC%80%EC%9D%B4%EA%B1%B4", "cover": "https://image.aladin.co.kr/product/17665/92/cover200/k122534513_2.jpg"}];
+const BOOKS=[{"type": "코어 PM", "title": "훅: 일상을 사로잡는 제품의 비밀", "author": "니르 이얄", "pub": "유엑스리뷰", "why": "사용자가 스스로 돌아오게 만드는 4단계 모델. 리텐션 개선용", "kyobo": "https://product.kyobobook.co.kr/detail/S000061354159", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%ED%9B%85%20%EC%9D%BC%EC%83%81%EC%9D%84%20%EC%82%AC%EB%A1%9C%EC%9E%A1%EB%8A%94%20%EC%A0%9C%ED%92%88%EC%9D%98%20%EB%B9%84%EB%B0%80", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%ED%9B%85%20%EC%9D%BC%EC%83%81%EC%9D%84%20%EC%82%AC%EB%A1%9C%EC%9E%A1%EB%8A%94%20%EC%A0%9C%ED%92%88%EC%9D%98%20%EB%B9%84%EB%B0%80", "cover": "https://image.aladin.co.kr/product/29505/9/cover200/k702837146_1.jpg"}, {"type": "그로스 PM", "title": "진화된 마케팅 그로스 해킹", "author": "션 엘리스, 모건 브라운", "pub": "골든어페어", "why": "실험 팀 구성과 가설·실험 반복 과정을 단계별로 설명", "kyobo": "https://product.kyobobook.co.kr/detail/S000001911838", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%A7%84%ED%99%94%EB%90%9C%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%ED%95%B4%ED%82%B9", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%A7%84%ED%99%94%EB%90%9C%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%ED%95%B4%ED%82%B9", "cover": "https://image.aladin.co.kr/product/11958/61/cover200/k522531432_2.jpg"}, {"type": "그로스 PM", "title": "린 분석", "author": "앨리스테어 크롤, 벤저민 요스코비츠", "pub": "한빛미디어", "why": "단계별 핵심 지표(OMTM) 고르기, 허상 지표 구분", "kyobo": "https://product.kyobobook.co.kr/detail/S000001057494", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%A6%B0%20%EB%B6%84%EC%84%9D%20%EC%95%A8%EB%A6%AC%EC%8A%A4%ED%85%8C%EC%96%B4%20%ED%81%AC%EB%A1%A4", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%A6%B0%20%EB%B6%84%EC%84%9D%20%EC%95%A8%EB%A6%AC%EC%8A%A4%ED%85%8C%EC%96%B4%20%ED%81%AC%EB%A1%A4", "cover": "https://image.aladin.co.kr/product/3446/54/cover200/8968480699_1.jpg"}, {"type": "그로스 PM", "title": "포지셔닝 (40주년 기념 스페셜 에디션)", "author": "알 리스, 잭 트라우트", "pub": "을유문화사", "why": "고객 머릿속에 제품 자리를 잡는 법. 마케팅과 함께 유입 메시지를 설계할 때", "kyobo": "https://product.kyobobook.co.kr/detail/S000000576570", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%ED%8F%AC%EC%A7%80%EC%85%94%EB%8B%9D%20%EC%9E%AD%20%ED%8A%B8%EB%9D%BC%EC%9A%B0%ED%8A%B8", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%ED%8F%AC%EC%A7%80%EC%85%94%EB%8B%9D%20%EC%9E%AD%20%ED%8A%B8%EB%9D%BC%EC%9A%B0%ED%8A%B8", "cover": "https://image.aladin.co.kr/product/26785/89/cover200/8932474400_1.jpg"}, {"type": "그로스 PM", "title": "마케팅 불변의 법칙", "author": "알 리스, 잭 트라우트", "pub": "비즈니스맵", "why": "포지셔닝, 차별화, 시장 진입 전략을 22가지 법칙으로 정리", "kyobo": "https://product.kyobobook.co.kr/detail/S000214554655", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%A7%88%EC%BC%80%ED%8C%85%20%EB%B6%88%EB%B3%80%EC%9D%98%20%EB%B2%95%EC%B9%99", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%A7%88%EC%BC%80%ED%8C%85%20%EB%B6%88%EB%B3%80%EC%9D%98%20%EB%B2%95%EC%B9%99", "cover": "https://image.aladin.co.kr/product/34997/20/cover200/8986022915_1.jpg"}, {"type": "플랫폼 PM", "title": "어떻게 원하는 것을 얻는가", "author": "스튜어트 다이아몬드", "pub": "세계사", "why": "여러 내부 팀의 요구를 조율하고 합의를 끌어낼 때 바로 쓰는 협상법", "kyobo": "https://product.kyobobook.co.kr/detail/S000061350643", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9B%90%ED%95%98%EB%8A%94%20%EA%B2%83%EC%9D%84%20%EC%96%BB%EB%8A%94%EA%B0%80", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9B%90%ED%95%98%EB%8A%94%20%EA%B2%83%EC%9D%84%20%EC%96%BB%EB%8A%94%EA%B0%80", "cover": "https://image.aladin.co.kr/product/29617/81/cover200/s292838562_1.jpg"}, {"type": "플랫폼 PM", "title": "맨먼스 미신", "author": "프레더릭 브룩스", "pub": "인사이트", "why": "소프트웨어 개발과 조직 구조를 이해하는 고전. 개발자와 일정·시스템을 논의할 때", "kyobo": "https://product.kyobobook.co.kr/detail/S000001033010", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%A7%A8%EB%A8%BC%EC%8A%A4%20%EB%AF%B8%EC%8B%A0", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%A7%A8%EB%A8%BC%EC%8A%A4%20%EB%AF%B8%EC%8B%A0", "cover": "https://image.aladin.co.kr/product/5412/44/cover200/8966261329_1.jpg"}, {"type": "플랫폼 PM", "title": "하이 아웃풋 매니지먼트", "author": "앤드루 그로브", "pub": "청림출판", "why": "인텔 CEO의 관리 실무서. 내부 프로세스와 산출물을 체계화할 때", "kyobo": "https://product.kyobobook.co.kr/detail/S000000600494", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%ED%95%98%EC%9D%B4%20%EC%95%84%EC%9B%83%ED%92%8B%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%ED%95%98%EC%9D%B4%20%EC%95%84%EC%9B%83%ED%92%8B%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8", "cover": "https://image.aladin.co.kr/product/14925/48/cover200/8935212180_1.jpg"}, {"type": "이노베이션 PM", "title": "린 스타트업", "author": "에릭 리스", "pub": "인사이트", "why": "작게 출시해 시장 반응을 검증하는 MVP 방식의 기본서", "kyobo": "https://product.kyobobook.co.kr/detail/S000001032948", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%A6%B0%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%97%90%EB%A6%AD%20%EB%A6%AC%EC%8A%A4", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%A6%B0%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%97%90%EB%A6%AD%20%EB%A6%AC%EC%8A%A4", "cover": "https://image.aladin.co.kr/product/31786/36/cover200/k612833013_1.jpg"}, {"type": "이노베이션 PM", "title": "비즈니스 모델의 탄생", "author": "알렉산더 오스터왈더, 예스 피그누어", "pub": "비즈니스북스", "why": "비즈니스 모델 캔버스로 BM과 매출 구조를 한 장에 정리", "kyobo": "https://product.kyobobook.co.kr/detail/S000001813723", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%20%EB%AA%A8%EB%8D%B8%EC%9D%98%20%ED%83%84%EC%83%9D", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%20%EB%AA%A8%EB%8D%B8%EC%9D%98%20%ED%83%84%EC%83%9D", "cover": "https://image.aladin.co.kr/product/27074/33/cover200/k412731580_1.jpg"}, {"type": "전략 PM", "title": "전략의 거장으로부터 배우는 좋은 전략 나쁜 전략", "author": "리처드 루멜트", "pub": "센시오", "why": "목표와 전략을 헷갈리지 않는 법. 비전·전략 프레임워크를 처음 세울 때", "kyobo": "https://product.kyobobook.co.kr/detail/S000001980152", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%A2%8B%EC%9D%80%20%EC%A0%84%EB%9E%B5%20%EB%82%98%EC%81%9C%20%EC%A0%84%EB%9E%B5%20%EB%A3%A8%EB%A9%9C%ED%8A%B8", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%A2%8B%EC%9D%80%20%EC%A0%84%EB%9E%B5%20%EB%82%98%EC%81%9C%20%EC%A0%84%EB%9E%B5%20%EB%A3%A8%EB%A9%9C%ED%8A%B8", "cover": "https://image.aladin.co.kr/product/20229/25/cover200/k122635750_1.jpg"}, {"type": "전략 PM", "title": "제로 투 원", "author": "피터 틸", "pub": "한국경제신문", "why": "경쟁하지 않고 새 시장을 만드는 관점. '이게 정말 필요한가'를 묻는 연습", "kyobo": "https://product.kyobobook.co.kr/detail/S000000696161", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%A0%9C%EB%A1%9C%20%ED%88%AC%20%EC%9B%90%20%ED%94%BC%ED%84%B0%20%ED%8B%B8", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%A0%9C%EB%A1%9C%20%ED%88%AC%20%EC%9B%90%20%ED%94%BC%ED%84%B0%20%ED%8B%B8", "cover": "https://image.aladin.co.kr/product/36235/91/cover200/k102038607_1.jpg"}, {"type": "공통", "title": "인스파이어드 (개정판)", "author": "마티 케이건", "pub": "제이펍", "why": "PM 필독서. 좋은 제품팀이 일하는 기준을 잡아 줌", "kyobo": "https://product.kyobobook.co.kr/detail/S000001916921", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%EB%93%9C%20%EB%A7%88%ED%8B%B0%20%EC%BC%80%EC%9D%B4%EA%B1%B4", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%EB%93%9C%20%EB%A7%88%ED%8B%B0%20%EC%BC%80%EC%9D%B4%EA%B1%B4", "cover": "https://image.aladin.co.kr/product/17665/92/cover200/k122534513_2.jpg"}, {"type": "공통", "title": "프로덕트 매니지먼트", "author": "김영욱", "pub": "한빛미디어", "why": "PM 업무 전 과정을 한 권으로. 팀 구성부터 출시 후 사이클까지 기본기를 잡아 줌", "kyobo": "https://product.kyobobook.co.kr/detail/S000202595362", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8%20%EA%B9%80%EC%98%81%EC%9A%B1", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8%20%EA%B9%80%EC%98%81%EC%9A%B1", "cover": "https://contents.kyobobook.co.kr/sih/fit-in/400x0/pdt/9791169211130.jpg"}, {"type": "공통", "title": "AI 프로덕트 매니지먼트", "author": "김영욱", "pub": "한빛미디어", "why": "AI 프로덕트는 무엇이 다르고 PM의 일이 어떻게 바뀌는지. AI PM으로 넘어갈 때", "kyobo": "https://product.kyobobook.co.kr/detail/S000220774700", "yes24": "https://www.yes24.com/Product/Search?domain=BOOK&query=AI%20%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8%20%EA%B9%80%EC%98%81%EC%9A%B1", "aladin": "https://www.aladin.co.kr/search/wsearch.aspx?SearchTarget=Book&SearchWord=AI%20%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8%20%EA%B9%80%EC%98%81%EC%9A%B1", "cover": "https://contents.kyobobook.co.kr/sih/fit-in/400x0/pdt/9791175790926.jpg"}];
 
 // 유형별로 몰리지 않게 문장 순서를 섞어 보여줌 (1번 유형 1문장, 2번 유형 1문장 … 순)
-const qOrder=[];for(let i=0;i<6;i++)for(let t=0;t<5;t++)qOrder.push(t*6+i);
+const qOrder=[];for(let i=0;i<6;i++)for(let t=0;t<TYPES.length;t++)qOrder.push(t*6+i);
 
-const KEY='pm-strength-workbook-v1';
+const KEY='pm-strength-workbook-v2';
 let st={q:[],c:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.q)&&Array.isArray(s.c))st=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -531,7 +563,7 @@ document.getElementById('qList').innerHTML=qOrder.map((qi,n)=>`
 const gNames=[...TYPES.map(t=>t.k),'공통'];
 document.getElementById('cList').innerHTML=gNames.map((g,gi)=>{
   const items=C.map((c,i)=>[c,i]).filter(([c])=>c[0]===gi);
-  return `<details class="group" ${gi===0?'open':''}><summary><span>${g}${gi<5?` <span class="area">· ${TYPES[gi].d}</span>`:''}</span><span class="cnt" id="gc${gi}">0/${items.length}</span></summary>
+  return `<details class="group" ${gi===0?'open':''}><summary><span>${g}${gi<TYPES.length?` <span class="area">· ${TYPES[gi].d}</span>`:''}</span><span class="cnt" id="gc${gi}">0/${items.length}</span></summary>
   <div class="list">${items.map(([c,i])=>`<label class="item" for="c${i}"><input type="checkbox" id="c${i}" data-c="${i}" ${st.c.includes(i)?'checked':''}>
   <span class="txt"><span class="skill">${esc(c[2])}</span><span>${esc(c[3])}</span><span class="area">${esc(c[1])}</span></span></label>`).join('')}</div></details>`}).join('');
 
@@ -555,7 +587,7 @@ function selfResult(){
 function skillResult(){
   const tot=gNames.map((_,g)=>C.filter(c=>c[0]===g).length);
   const cnt=gNames.map((_,g)=>st.c.filter(i=>C[i][0]===g).length);
-  const five=cnt.slice(0,5);const max=Math.max(...five);
+  const five=cnt.slice(0,TYPES.length);const max=Math.max(...five);
   const top=max>0?five.map((c,i)=>c===max?i:-1).filter(i=>i>=0):[];
   return {tot,cnt,top};
 }
@@ -574,16 +606,16 @@ const bookCard=(b,rec)=>`<article class="book ${rec?'rec':''}">
 
 // 유형별 강점·보완점 (FINAL 리포트용)
 const TIPS=[
- {good:['"왜 해야 하는가"를 정의해 팀이 같은 방향을 보게 만들어요.','데이터와 시장 분석으로 우선순위를 논리적으로 설득해요.','여러 부서와 경영진의 합의를 끌어내요.'],
-  gap:['전략이 실제 성과로 이어졌다는 숫자 근거가 약해 보이기 쉬워요. 출시 결과를 지표로 정리해 두세요.','분석에 시간을 오래 쓰면 실행이 늦어져요. 작은 실험으로 빠르게 검증하는 경험을 더하세요.']},
- {good:['기능을 보면 매출·수익 구조와 연결해서 판단해요.','LTV·CAC 같은 숫자로 투자할지 말지를 결정해요.','이벤트·프로모션으로 단기 성과를 만들고, 여러 부서와 출시 일정을 맞춰요.'],
-  gap:['단기 매출에 집중하다 사용자 경험과 장기 리텐션을 놓칠 수 있어요. 리텐션 지표와 사용자 인터뷰를 함께 보세요.','매출 성과를 "내가 만든 것"으로 증명하려면 실험이나 전후 비교 같은 근거가 필요해요.']},
- {good:['퍼널과 지표에서 문제 구간을 빠르게 찾아요.','가설 → 실험 → 결과 판단 사이클을 빠르게 돌려요.','의견이 갈릴 때 숫자로 의사결정을 이끌어요.'],
+ {good:['고객이 겪는 진짜 문제를 찾아 기능의 출발점으로 삼아요.','가설을 세우고 작게 검증해 만들 기능을 고르는 눈이 있어요.','UX와 데이터를 함께 보며 기능 완성도를 끝까지 끌어올려요.'],
+  gap:['기능 단위 개선에 머물면 사업 성과와의 연결이 약해 보일 수 있어요. 기능 성과를 매출·리텐션 지표로 정리해 두세요.','고객 관점이 강한 만큼 기술 구조나 시장 확장 논의는 약해 보일 수 있어요.']},
+ {good:['퍼널과 지표에서 문제 구간을 빠르게 찾아요.','가설 → 실험 → 결과 판단 사이클을 빠르게 돌려요.','마케팅·가격 전략까지 연결해 숫자로 성과를 만들어요.'],
   gap:['작은 지표 개선에 몰두하면 제품의 큰 방향을 놓칠 수 있어요. 로드맵·우선순위 논의에도 참여하세요.','숫자로 보이지 않는 고객의 맥락이 빠지기 쉬워요. 사용자 인터뷰로 정성 인사이트를 더하세요.']},
- {good:['범위·일정·리소스를 구조화해 끝까지 출시해요.','"이게 잘못되면?"을 미리 예측하고 대비해요.','파트 사이의 병목을 풀어 팀을 움직여요.'],
-  gap:['"어떻게 끝내는가"에만 머무르면 실행 담당자로만 보일 수 있어요. 출시 결과를 지표로 정리하세요.','"무엇을 왜 만드는가"를 정하는 문제 정의·우선순위 결정 경험을 더하세요.']},
- {good:['고객의 문제와 제품의 가치를 한 문장으로 정의해요.','출시할 때 누구에게, 언제, 어떤 메시지로 알릴지 설계해요.','VOC와 고객 인터뷰로 타깃 고객을 깊이 이해해요.'],
-  gap:['제품을 만드는 과정(요구사항 정의, 개발 협업)에 관여한 경험이 약해 보일 수 있어요. PRD 작성 경험을 더하세요.','메시지와 캠페인 성과를 전환율·매출 같은 숫자로 연결해 두세요.']}
+ {good:['개발자와 기술 언어로 대화하며 시스템 구조를 함께 설계해요.','데이터와 내부 시스템의 기반을 만들어 여러 팀의 속도를 높여요.','반복 업무를 자동화해 조직 전체의 비효율을 줄여요.'],
+  gap:['성과가 고객에게 직접 보이지 않아 저평가되기 쉬워요. 단축된 시간·줄어든 오류·비용 같은 숫자로 임팩트를 정리하세요.','외부 고객 문제를 직접 정의한 경험을 더하면 지원할 수 있는 포지션이 넓어져요.']},
+ {good:['기능을 보면 매출·수익 구조와 연결해서 판단해요.','새로운 시장 기회를 먼저 발견하고 0→1로 빠르게 만들어 봐요.','LTV·CAC 같은 숫자로 투자할지 말지를 결정해요.'],
+  gap:['단기 매출에 집중하다 사용자 경험과 장기 리텐션을 놓칠 수 있어요. 리텐션 지표와 사용자 인터뷰를 함께 보세요.','아이디어와 탐색에 머물면 실행력이 약해 보일 수 있어요. 실제 출시와 PMF 검증 결과를 숫자로 남겨 두세요.']},
+ {good:['"왜 해야 하는가"를 정의해 팀이 같은 방향을 보게 만들어요.','데이터와 시장 분석으로 우선순위를 논리적으로 설득해요.','여러 부서와 경영진의 합의를 끌어내요.'],
+  gap:['전략이 실제 성과로 이어졌다는 숫자 근거가 약해 보이기 쉬워요. 출시 결과를 지표로 정리해 두세요.','분석에 시간을 오래 쓰면 실행이 늦어져요. 작은 실험으로 빠르게 검증하는 경험을 더하세요.']}
 ];
 function typeReport(s){
   if(!s.top.length)return '';
@@ -609,15 +641,31 @@ function typeReport(s){
     ${allC.length?`<h4 style="margin-top:12px">해 본 업무</h4><ul>${li(allC)}</ul>`:''}</details></div>`;
 }
 
-// 성향 결과 타이틀 아래 유형 설명 (TYPES 순서: 전략·사업·그로스·프로젝트·마케팅)
+// 성향 결과 타이틀 아래 유형 설명 (TYPES 순서: 코어·그로스·플랫폼·이노베이션·전략)
 const DESC=[
- '시장과 경쟁 환경을 읽고, 회사가 어디에 집중해야 하는지, 목표 달성을 위해 프로덕트 조직을 어떻게 구성하고 어떤 인재를 배치해야 하는지 방향과 우선순위를 조율하는 것을 선호하는 유형',
- '매출로 판단하고, 0→1을 만드는 일을 잘하고, 제품으로 수익을 만드는 데 보람을 느끼는 유형',
- '이미 있는 기능을 더 잘 쓰이게 만들고, 고객이 어디서 들어와서 어디로 떠나는지 데이터로 들여다보는 일을 선호하는 유형',
- '기능을 만들기 위해 개발·디자인과 계속 협의하고, 범위를 조율하고, 정해진 일정 안에 출시하는 일을 리드하는 것을 좋아하는 유형',
- '고객이 우리 서비스를 어디서 처음 알게 되었는지 고민하고, 고객 유입을 만드는 광고 프로덕트·제휴 프로덕트를 만들거나 기획하는 것을 선호하는 유형'
+ '고객이 겪는 문제를 깊이 이해하고, 가설 검증과 UX 설계로 그 문제를 해결하는 핵심 기능을 만드는 것을 선호하는 유형',
+ '사용자가 어디서 들어와 어디서 떠나는지 데이터로 들여다보고, 실험·마케팅·가격 전략으로 유입과 전환을 끌어올리는 것을 선호하는 유형',
+ '고객 눈에 보이지 않는 내부 시스템·데이터 인프라·업무 프로세스를 튼튼하게 만들어 제품과 조직이 빠르게 성장하도록 받치는 것을 선호하는 유형',
+ '매출로 판단하고, 새로운 시장 기회를 찾아 0→1을 만드는 일을 잘하고, 제품으로 수익을 만드는 데 보람을 느끼는 유형',
+ '시장과 경쟁 환경을 읽고, 회사가 어디에 집중해야 하는지, 목표 달성을 위해 프로덕트 조직을 어떻게 구성하고 어떤 인재를 배치해야 하는지 방향과 우선순위를 조율하는 것을 선호하는 유형'
 ];
-const typeDesc=top=>top.map(i=>`<p>${top.length>1?`<b>${TYPES[i].k}</b> · `:''}<mark>${DESC[i]}</mark></p>`).join('');
+const typeDesc=top=>top.length?`<h4>나의 성향 유형은 이런 PM이에요</h4>`+top.map(i=>`<div class="td"><b>${TYPES[i].k}</b><p>${DESC[i]}</p></div>`).join(''):'';
+
+// 성향 × 경험 4분면 (성향 6개 중 3개↑ = 강함, 경험 8개 중 4개↑ = 많음)
+const QUAD=[
+ {k:'핵심 강점',ax:'성향 강함 · 경험 많음',d:'좋아하고 잘하는 일이에요. 이력서와 면접의 중심에 두세요.',f:(a,b)=>a&&b},
+ {k:'성장 방향',ax:'성향 강함 · 경험 적음',d:'끌리지만 아직 경험이 적어요. 다음에 쌓을 경험이에요.',f:(a,b)=>a&&!b},
+ {k:'숨은 자산',ax:'성향 약함 · 경험 많음',d:'해 봤지만 끌리진 않아요. 근거로 쓰되 주력으로 삼진 마세요. 이것만 계속하면 지치기 쉬워요.',f:(a,b)=>!a&&b},
+ {k:'지금은 아님',ax:'성향 약함 · 경험 적음',d:'굳이 쫓지 않아도 돼요.',f:(a,b)=>!a&&!b}
+];
+function quad(s,k){
+  if(!s.top.length||!k.top.length)return '';
+  const strong=i=>s.cnt[i]>=3||s.top.includes(i),exp=i=>k.cnt[i]/k.tot[i]>=.5;
+  return `<div class="quad-h">내 PM 유형 4분면</div><div class="quad">${QUAD.map(q=>{
+    const ts=TYPES.map((_,i)=>i).filter(i=>q.f(strong(i),exp(i)));
+    return `<div class="${ts.length?'on':''}"><b>${q.k}</b><span class="ax">${q.ax}</span><p>${q.d}</p><div>${ts.map(i=>`<em>${TYPES[i].k}</em>`).join('')||'<em class="none">해당 없음</em>'}</div></div>`}).join('')}</div>
+  <p class="qnote">기준: 성향 6문장 중 3개 이상이면 성향 강함, 경험 8개 중 4개 이상이면 경험 많음</p>`;
+}
 
 // 최소 선택 개수: 미달이면 결과·다음 단계로 이동 불가
 const MIN=3;const okQ=()=>st.q.length>=MIN,okC=()=>st.c.length>=MIN;
@@ -628,7 +676,7 @@ function update(){
   const skillLabel=k.top.length?label(k.top,' 동점'):'';
 
   // GNB 진행 표시
-  $('p1').textContent=`${st.q.length}/30`;$('p2').textContent=`${st.c.length}/47`;
+  $('p1').textContent=`${st.q.length}/${Q.length}`;$('p2').textContent=`${st.c.length}/${C.length}`;
   $('p3').textContent=s.top.length&&k.top.length?'확인 가능':'-';
   $('p4').textContent=s.top.length?'추천 준비됨':'-';
   document.querySelector('[data-tab=self]').classList.toggle('done',st.q.length>0);
@@ -651,10 +699,10 @@ function update(){
   $('skillRows').innerHTML=skillRows(k);
   $('go3').setAttribute('aria-disabled',okC()?'false':'true');
   $('sub2').textContent=!okC()?`최소 ${MIN}개 이상 선택해야 결과를 볼 수 있어요. (현재 ${st.c.length}개)`:`총 ${st.c.length}개를 선택했습니다. 더 선택할수록 결과는 정확해져요. 다 선택했다면 결과 보기를 눌러 주세요.`;
-  $('next2').textContent=k.top.length?`경험상 강점은 ${skillLabel}이에요. 이제 성향과 경험을 함께 보고 내 강점을 확인해 볼까요?`:st.c.length?'공통 역량만 체크했어요. 유형별 항목도 체크하면 강점 유형이 나와요.':'STEP 2 역량 체크를 먼저 해 주세요.';
+  $('next2').textContent=k.top.length?`경험상 강점은 ${skillLabel}이에요. 이제 성향과 경험을 함께 보고 내 강점을 확인해 볼까요?`:st.c.length?'공통 경험만 체크했어요. 유형별 항목도 체크하면 강점 유형이 나와요.':'STEP 2 경험 체크를 먼저 해 주세요.';
 
   // FINAL
-  $('finalLead').textContent=s.top.length&&k.top.length?'성향 체크와 역량 체크 결과로 내 강점을 분석했어요.':'아직 체크하지 않은 단계가 있어요. 위의 STEP 1, STEP 2 탭에서 체크해 주세요.';
+  $('finalLead').textContent=s.top.length&&k.top.length?'성향 체크와 경험 체크 결과로 내 강점을 분석했어요.':'아직 체크하지 않은 단계가 있어요. 위의 STEP 1, STEP 2 탭에서 체크해 주세요.';
 
   // 성향 vs 경험 비교
   const cs=document.getElementById('cmpSelf'),ck=document.getElementById('cmpSkill'),cm=document.getElementById('cmpMsg');
@@ -662,8 +710,14 @@ function update(){
   if(!s.top.length||!k.top.length){cm.textContent='STEP 1과 STEP 2를 체크하면 내 성향과 경험이 같은 방향인지 알려 드려요.'}
   else{const same=s.top.filter(i=>k.top.includes(i));
     if(same.length){const t=same[0];const sg=stage(k.cnt[t]/k.tot[t]);
-      cm.textContent=`성향과 경험이 같은 방향이에요. ${TYPES[t].k} 역량은 지금 '${sg}' 단계예요. `+(sg==='지원 가능'?'이 강점을 이력서와 면접 답변의 중심에 두세요.':'STEP 2에서 아직 체크하지 못한 항목이 다음에 쌓을 역량이에요.')}
+      cm.textContent=`성향과 경험이 같은 방향이에요. ${TYPES[t].k} 경험은 지금 '${sg}' 단계예요. `+(sg==='지원 가능'?'이 강점을 이력서와 면접 답변의 중심에 두세요.':'STEP 2에서 아직 체크하지 못한 항목이 다음에 쌓을 경험이에요.')}
     else cm.textContent=`성향은 ${label(s.top,'')}, 경험은 ${label(k.top,'')} 쪽이에요. 지금 하는 일과 내 강점이 다르면 열심히 해도 커리어가 쌓이는 느낌이 들지 않아요. 이 차이를 어떻게 좁힐지가 커리어 방향의 핵심이에요.`}
+
+  $('quadBox').innerHTML=quad(s,k);
+  // 하이브리드형: 집중할 방향은 경험을 구체화해 멘토링에서 함께 정함
+  $('hybridBox').innerHTML=s.top.length>1&&k.top.length?`<div class="hyb"><h4>하이브리드형이라면, 어디에 집중할지가 다음 질문이에요</h4>
+    <p>${s.top.map(i=>TYPES[i].k).join(', ')} 중 어느 쪽에 집중할지는 체크리스트만으로 정하기 어려워요. 지금까지의 경험을 프로젝트 단위로 구체화해 보면 나에게 더 맞는 방향이 보여요. 멘토 헤이든과 함께 고민해 봐요.</p>
+    <a href="https://docurise.io/mentor-hayden/d/pm-fjo7meaj" target="_blank" rel="noopener">내 경험 구체화하고 방향 정하기 →</a></div>`:'';
 
   // 추천 도서: 성향 1위 유형 책 → 공통 필독서 순서로 '헤이든 추천' 박스에, 나머지는 접어서
   const recTypes=s.top.map(i=>TYPES[i].k);
